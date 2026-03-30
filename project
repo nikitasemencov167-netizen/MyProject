@@ -1,0 +1,1102 @@
+#include "Header.h"
+
+double inputDouble();
+double inputDoubleWithCancel();
+
+#define LINES(a) for (int ii=0;ii<a;ii++)cout<<endl;
+#define PAUSE LINES(2);system("pause");
+
+int main() {
+    setlocale(LC_ALL, "RU");
+    srand(time(0));
+
+    char ch;
+    do {
+        system("cls");
+        cout << "--- Меню прогрмаммы ---\n";
+        cout << "0 - Информация о программисте\n";
+        cout << "1 - Программы 1-го семестра\n";
+        cout << "2 - Лабораторная работа 1\n";
+        cout << "3 - Лабораторная работа 2\n";
+        cout << "4 - Дополнительно\n";
+        cout << "\nВаш выбор: ";
+        ch = _getch();
+        cout << ch << endl;
+        switch (ch) {
+        case '0': info(); break;
+        case '1': semester1(); break;
+        case '2': Lab1(); break;
+        case '3': Lab2(); break;
+        case '4': dopoln(); break;
+        case '9': return 0;
+        }
+    } while (true);
+}
+
+
+void semester1() {
+    char x;
+    do {
+        system("cls");
+        cout << "--- Программы 1-го семестра ---\n";
+        cout << "1 - Лабораторная работа 2.1\n";
+        cout << "2 - Лабораторная работа 2.2\n";
+        cout << "3 - Лабораторная работа 3\n";
+        cout << "4 - Лабораторная работа 4\n";
+        cout << "0 - Назад в главное меню\n";
+        cout << "\nВаш выбор: ";
+        x = _getch();
+        cout << x << endl;
+
+        switch (x) {
+        case '1': Lab2_1(); break;
+        case '2': Lab2_2(); break;
+        case '3': Lab3(); break;
+        case '4': Lab4(); break;
+        case '0': return; 
+        }
+
+    } while (true);
+}
+
+void dopoln() {
+    char x;
+    do {
+        system("cls");
+        cout << "--- Дополнительно ---\n";
+        cout << "1 - Маска\n";
+        cout << "2 - Перемещение жука в лабиринте\n";
+        cout << "3 - Макросы\n";
+        cout << "4 - Шифрование\n";
+        cout << "0 - Назад в главное меню\n";
+        cout << "\nВаш выбор: ";
+        x = _getch();
+        cout << x << endl;
+
+        switch (x) {
+        case '1': Lab_mask(); break;
+        case '2': Lab_bug(); break;
+        case '3': Lab_macros(); break;
+        case '4': shifr(); break;
+        case '0': return;
+        }
+        } while (true);
+    }
+
+
+void shifr() {
+    char x;
+    do {
+        system("cls");
+        cout << "--- Меню кодирования текста ---\n";
+        cout << "1 - Метод цезаря\n";
+        cout << "2 - Динамическое кодирование\n";
+        cout << "3 - Битовое смещение\n";
+        cout << "0 - Назад в главное меню\n";
+        cout << "\nВаш выбор: ";
+        x = _getch();
+        cout << x << endl;
+
+        switch (x) {
+        case '1': Lab_shifr_Cezar(); break;
+        case '2': Lab_shifr_Dynamic(); break;
+        case '3': Lab_shifr_Bit(); break;
+        case '0': return ;
+
+
+        }
+    } while (true);
+    }
+
+
+
+void Info() {
+    cout << "Семенцов Н.А. группа 1бИВТ3 вариант 53\n\n";
+}
+
+void info() {
+    system("cls");
+    cout << "Семенцов Н.А. группа 1бИВТ3 \n\n";
+    system("pause");
+}
+
+void INFO() {
+    cout << "Семенцов Н. А. группа 1бИВТн3 вариант 19\n\n";
+}
+
+unsigned int map[32] = {
+        0b1011111111111111111111111111,
+        0b1011100000000000000000011111,
+        0b1000000111111111011111011111,
+        0b1110111110000110000000000111,
+        0b1111111111110111011111110011,
+        0b1110111110000000011111011011,
+        0b1000000011110111111111000001,
+        0b1111111011100000000111110101,
+        0b1110000000001111110000000101,
+        0b1011110111111111111111111101,
+        0b1011110111110001111111111101,
+        0b1011110111000111111000000111,
+        0b1000000000011111111111110111,
+        0b1101111111000000011111110111,
+        0b1101111111111111111111110111,
+        0b1101111111111111111111110111,
+        0b1101111111000011100000000000,
+        0b1101111111110000000111111111,
+        0b1100000111111111110111111111,
+        0b1111110111111111110000011111,
+        0b1001110111111111111111011111,
+        0b1101110111110000111111011111,
+        0b1000000111111110001111011111,
+        0b1111011111011111100000011011,
+        0b1111000000011111001111111011,
+        0b1111111110111111011111111011,
+        0b1111111110000000000000000011,
+        0b1111111110111111111111111001,
+        0b1110000000011111111110011101,
+        0b1110111111000000011111011101,
+        0b1110000000011110000000011001,
+        0b1111111111111111111111111111
+};
+
+unsigned int Path[32] = {
+        0b1011111111111111111111111111,
+        0b1011100000000000000000011111,
+        0b1000000111111111011111011111,
+        0b1110111110000110000000000111,
+        0b1111111111110111011111110011,
+        0b1110111110000000011111011011,
+        0b1000000011110111111111000001,
+        0b1111111011100000000111110101,
+        0b1110000000001111110000000101,
+        0b1011110111111111111111111101,
+        0b1011110111110001111111111101,
+        0b1011110111000111111000000111,
+        0b1000000000011111111111110111,
+        0b1101111111000000011111110111,
+        0b1101111111111111111111110111,
+        0b1101111111111111111111110111,
+        0b1101111111000011100000000000,
+        0b1101111111110000000111111111,
+        0b1100000111111111110111111111,
+        0b1111110111111111110000011111,
+        0b1001110111111111111111011111,
+        0b1101110111110000111111011111,
+        0b1000000111111110001111011111,
+        0b1111011111011111100000011011,
+        0b1111000000011111001111111011,
+        0b1111111110111111011111111011,
+        0b1111111110000000000000000011,
+        0b1111111110111111111111111001,
+        0b1110000000011111111110011101,
+        0b1110111111000000011111011101,
+        0b1110000000011110000000011001,
+        0b1111111111111111111111111111
+};
+unsigned int bcur = 0x80000000;
+
+void SetColor(short int pnTextColor, short int pnBKColor) {
+    HANDLE hStdOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    SetConsoleTextAttribute(hStdOut, (WORD)((pnBKColor & 0x000F) << 4) | (pnTextColor & 0x000F));
+}
+
+void moveCursor(int x, int y) {
+    COORD coord;
+    coord.X = x;
+    coord.Y = y;
+    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coord);
+}
+
+int moving(int nl, int nc) {
+    int nRes = 0;
+    SetColor(2, 2); moveCursor(nc * 2, nl + 3);
+    std::cout << "  ";
+    Path[nl] |= (bcur >> nc);
+    if (nl == 16 && nc == 31) {
+        return 99;
+    }
+    if ((nc + 1) <= 32) { //вправо
+        if (!(map[nl] & (bcur >> (nc + 1)))) {
+            if (!(Path[nl] & (bcur >> (nc + 1)))) {
+                if (nRes = moving(nl, nc + 1)) {
+                    return nRes;
+                }
+            }
+        }
+    }
+    if ((nc + 1) <= 32) { //вниз
+        if (!(map[nl + 1] & (bcur >> nc))) {
+            if (!(Path[nl + 1] & (bcur >> nc))) {
+                if (nRes = moving(nl + 1, nc)) {
+                    return nRes;
+                }
+            }
+        }
+    }
+    if ((nc - 1) >= 0) { //вверх
+        if (!(map[nl - 1] & (bcur >> nc))) {
+            if (!(Path[nl - 1] & (bcur >> nc))) {
+                if (nRes = moving(nl - 1, nc)) {
+                    return nRes;
+                }
+            }
+        }
+    }
+    if ((nc - 1) >= 0) { //влево
+        if (!(map[nl] & (bcur >> (nc - 1)))) {
+            if (!(Path[nl] & (bcur >> (nc - 1)))) {
+                if (nRes = moving(nl, nc - 1)) {
+                    return nRes;
+                }
+            }
+        }
+    }
+    SetColor(7, 0);
+    moveCursor(nc * 2, nl + 3);
+    cout << "  ";
+    return 0;
+}
+
+
+int Lab2_1() {
+    system("cls");
+    Info();
+
+    cout << "Задание 2.1\n";
+    cout << "\nДаны переменные c, n. Определить:\n";
+    cout << "X = ( (c – n)^2 ) / ( 0,5 * (n^2– c^2) )\n\n";
+    cout << "a = x^2 + c, если -4 <= x <= 12,5 \n";
+    cout << "a = c^2 * x + n, в остальных случаях\n\n";
+    cout << "b = 2 * a, если a + x^2 > 3 \n";
+    cout << "b = a - 1, если a + x^2 = 3 \n";
+    cout << "b = 3 * a, если a = x^2 < 3 \n\n";
+
+    double c, n;
+    cout << "Введите c: "; c = inputDouble();
+    cout << "Введите n: "; n = inputDouble();
+
+    if (n * n - c * c == 0) {
+        cout << "Ошибка: деление на ноль!\n";
+        system("pause");
+        return 0;
+    }
+
+    double x = pow(c - n, 2) / (0.5 * (n * n - c * c));
+    double a = (x >= -4 && x <= 12.5) ? x * x + c : c * c * x + n;
+    double b = (a + x * x > 3) ? 2 * a : (a + x * x == 3 ? a - 1 : 3 * a);
+
+    cout << "\nРезультат: ";
+    cout << "\n X = " << x;
+    cout << "\n a = " << a;
+    cout << "\n b = " << b << endl;
+
+    system("pause");
+    return 0;
+}
+
+int Lab2_2() {
+    system("cls");
+    Info();
+    cout << "Задание 2.2\n";
+    cout << "\nДаны переменные a, b, c. Определить, значения скольких\n";
+    cout << "переменных лежат в заданном диапазоне, например от - 3 до + 8.\n";
+    cout << "Для каждого случая вывести соответствующее сообщение.\n\n";
+
+    int i = 0;
+    double a, b, c, n, k;
+    double mas[3];
+
+    cout << "Введите a: ";
+    a = inputDouble();
+    cout << "Введите b: ";
+    b = inputDouble();
+    cout << "Введите c: ";
+    c = inputDouble();
+
+    cout << "\nДиапазон от: ";
+    n = inputDouble();
+    cout << "до: ";
+    k = inputDouble();
+
+    double minv = min(n, k);
+    double maxv = max(n, k);
+
+    if (a >= minv and a < maxv) {
+        mas[i] = a;
+        i++;
+    }
+
+    if (b >= minv and b < maxv) {
+        mas[i] = b;
+        i++;
+    }
+
+    if (c >= minv and c < maxv) {
+        mas[i] = c;
+        i++;
+    }
+
+
+    cout << "\nРезультат:\n";
+
+    if (i == 0) {
+        cout << "В диапазон попало ноль чисел\n";
+    }
+    else if (i == 1) {
+        cout << "В диапазон попало одно число: " << mas[0] << endl;
+    }
+    else if (i == 2) {
+        cout << "В диапазон попало два числа: " << mas[0] << " и " << mas[1] << endl;
+    }
+    else if (i == 3) {
+        cout << "В диапазон попало три числа: " << mas[0] << ", " << mas[1] << ", " << mas[2] << endl;
+    }
+
+    system("pause");
+    return 0;
+}
+
+
+int Lab3() {
+    system("cls");
+    Info();
+    cout << "Задание 3.2\n";
+    cout << "\nДаны массивы a1,...,a12; b1,...,b10. Построить новый массив D\n";
+
+    cout << "с элементами, определяемыми по формуле\n";
+    cout << "d[i] = P(b[i] - 1.5) + b[i] * S(a[j])\n";
+    cout << "Где P - это произведение значений i от 1 до 10\n";
+    cout << "S - это сумма значений j от 1 до 12\n";
+    cout << "Определить наименьший из положительных элементов массива D\n\n";
+
+    cout << "Массив A" << endl;
+    double A[12], B[10], D[10];
+    for (int i = 0; i < 12; i++) {
+        cout << " A[" << i + 1 << "]: ";
+        A[i] = inputDouble();
+    }
+    cout << endl;
+    cout << "Массив B" << endl;
+    for (int i = 0; i < 10; i++) {
+        cout << "B[" << i + 1 << "]: ";
+        B[i] = inputDouble();
+    }
+    cout << endl;
+
+    double prod = B[0] - 1.5;
+    for (int i = 1; i < 10; i++)
+        prod *= (B[i] - 1.5);
+    double sum = A[0];
+    for (int i = 1; i < 12; i++)
+        sum += A[i];
+    for (int i = 0; i < 10; i++) {
+        D[i] = prod + B[i] * sum;
+    }
+
+    for (int i = 0; i < 10; i++) {
+        cout << "D[" << i + 1 << "] = " << D[i] << endl;
+    }
+
+    double min_el = -1;
+    for (int i = 0; i < 10; i++) {
+        if (D[i] > 0) {
+            min_el = D[i];
+            break;
+        }
+    }
+    if (min_el != -1) {
+        for (int i = 0; i < 10; i++) {
+            if (D[i] > 0 and min_el > D[i])
+                min_el = D[i];
+        }
+    }
+    cout << "\nРезультат:";
+    cout << "\nМинимальный положительный элемент D: " << min_el << endl;
+
+    system("pause");
+    return 0;
+}
+
+
+
+int Lab4() {
+    system("cls");
+    Info();
+    cout << "Задание 4\n";
+    cout << "\nВ матрице найти строку, в которой равны первый и последний \n";
+    cout << "элементы, и заменить её элементы на значение минимального элемента всей матрицы.\n\n";
+
+    int str, stlb;
+    cout << "Введите кол-во строк в матрице: "; cin >> str;
+    cout << "Введите кол-во столбцов в матрице: \n"; cin >> stlb;
+
+    double** matrix = new double* [str];
+    for (int i = 0; i < str; i++)
+        matrix[i] = new double[stlb];
+
+    for (int i = 0; i < str; i++)
+        for (int j = 0; j < stlb; j++) {
+            cout << "[" << i << "][" << j << "] = ";
+            matrix[i][j] = inputDouble();
+        }
+
+    double min_el = matrix[0][0];
+    for (int i = 0; i < str; i++)
+        for (int j = 0; j < stlb; j++)
+            min_el = min(min_el, matrix[i][j]);
+
+    for (int i = 0; i < str; i++)
+        if (matrix[i][0] == matrix[i][stlb - 1]) {
+            for (int j = 0; j < stlb; j++)
+                matrix[i][j] = min_el;
+            break;
+        }
+    cout << "\nРезультат:\n";
+    for (int i = 0; i < str; i++) {
+        for (int j = 0; j < stlb; j++) {
+            cout << setw(8) << matrix[i][j];
+        }
+        cout << endl;
+    }
+
+
+
+    for (int i = 0; i < str; i++)
+        delete[] matrix[i];
+    delete[] matrix;
+
+    system("pause");
+    return 0;
+}
+
+
+
+int Lab1() {
+    system("cls");
+    INFO();
+    cout << "Данны массивы D1, ..., D5; F1, ..., F10" << endl;
+    cout << "Заменить отрицательные Di на сумму первых пяти элементов массива F" << endl;
+
+    double D[5], F[10];
+    double sum = 0.0;
+
+    cout << "\nМассив D:" << endl;
+    for (int i = 0; i < 5; i++) {
+        cout << "D[" << (i + 1) << "] = ";
+        double value = inputDoubleWithCancel();
+
+        if (isnan(value)) {
+            cout << "Выполнение прервано. Возврат в меню..." << endl;
+            system("pause");
+            return 0; // Выход из функции и возврат в меню
+        }
+
+        D[i] = value;
+    }
+    
+
+    cout << "\nМассив F:" << endl;
+    for (int i = 0; i < 10; i++) {
+        cout << "F[" << (i + 1) << "] = ";
+        double value = inputDoubleWithCancel();
+
+        if (isnan(value)) {
+            cout << "Выполнение прервано. Возврат в меню..." << endl;
+            system("pause");
+            return 0; // Выход из функции и возврат в меню
+        }
+
+        F[i] = value;
+    }
+    
+
+    for (int i = 0; i < 5; i++) {
+        sum += F[i];
+    }
+
+    cout << "\nСумма первых пяти эл-ов массива F = " << sum << endl;
+        
+    for (int i = 0; i < 5; i++) {
+        if (D[i] < 0) {
+            D[i] = sum;
+        }
+    }
+
+    cout << "\nРезультат:" << endl;
+    for (int i = 0; i < 5; i++) {
+        cout << "D[" << (i + 1) << "] = " << D[i] << endl;
+    }
+
+    system("pause");
+    return 0;
+}
+
+
+double inputDoubleWithCancel() {
+    string input;
+    while (true) {
+        getline(cin, input);
+
+        if (input == "q" || input == "Q") {
+            return NAN; 
+        }
+
+        try {
+            size_t pos;
+            double value = stod(input, &pos);
+            if (pos == input.length()) {
+                return value;
+            }
+        }
+        catch (...) {
+
+        }
+
+        cout << "Некорректный ввод. Введите 'q' для возврата в меню: ";
+    }
+}
+
+
+int Lab2() {
+    system("cls");
+    INFO();
+    cout << "Данны массивы D1, ..., D5; F1, ..., F10" << endl;
+    cout << "Заменить отрицательные Di на сумму первых пяти элементов массива F" << endl;
+
+    double* D = new double[5];
+    double* F = new double[10];
+
+    cout << "\nМассив D:" << endl;
+    for (int i = 0; i < 5; i++) {
+        cout << "D[" << i+1 << "] = " ;
+        double value = inputDoubleWithCancel();
+
+        if (isnan(value)) {
+            cout << "Выполнение прервано. Возврат в меню..." << endl;
+            delete[] D;
+            delete[] F;
+            system("pause");
+            return 0; 
+        }
+
+        *(D + i) = value;
+    }
+
+    cout << "\nМассив F: " << endl;
+    for (int i = 0; i < 10; i++) {
+        cout << "F[" << i+1 << "] = ";
+        double value = inputDoubleWithCancel();
+
+        if (isnan(value)) {
+            cout << "Выполнение прервано. Возврат в меню..." << endl;
+            delete[] D;
+            delete[] F;
+            system("pause");
+            return 0; // Выход из функции и возврат в меню
+        }
+
+        *(F + i) = value;
+    }
+
+    double sumF = 0.0;
+    for (int i = 0; i < 5; i++) {
+        sumF += *(F + i);
+    }
+
+    cout << "\nСумма первых пяти эл-ов массива F = " << sumF << endl;
+    
+    for (int i = 0; i < 5; i++) {
+        if (*(D + i) < 0)
+            *(D + i) = sumF;
+    }
+
+    cout << "\nРезультат:" << endl;
+
+    for (int i = 0; i < 5; i++) {
+        cout << "D[" << i+1 << "] = " << *(D + i) << endl;
+    }
+
+    delete[] D;
+    delete[] F;
+
+    system("pause");
+    return 0;
+}
+
+
+int Lab_mask() {
+    system("cls");
+
+    cout << "Даны 20 двухбайтовых целочисленных чисел заполненные" << endl;
+    cout << "случайным образом. Вывести на экран те числа, которые" << endl;
+    cout << "удовлетворяют маске." << endl;
+
+    const int n = 20;
+    int arr[n];
+    int mask = 0b0001000001000100;
+    cout << "\nМаска: " << bitset<16>(mask) << endl;
+
+    for (int i = 0; i < n; i++) {
+        arr[i] = 500 + rand() % (32000 - 500 + 1);
+    }
+    cout << "\nМассив :" << endl;
+    
+    for (int i = 0; i < 20; i++) {
+        cout << arr[i] << ", " ;
+    }
+
+    bool found = false;
+
+    cout << "\n\nРезультат:" << endl;
+    for (int i = 0; i < n; i++) {
+        if ((arr[i] & mask) == mask) {
+            cout << arr[i] << endl;
+            found = true;
+        }
+ 
+    }
+    if (!found) {
+        cout << "Нет удовлетвояющих условию чисел" << endl;
+    }
+
+    system("pause");
+    return 0;
+}
+
+
+
+
+
+int Lab_bug() {
+    system("cls");
+    LINES(2);
+    unsigned int map[32] = {
+        0b1011111111111111111111111111,
+        0b1011100000000000000000011111,
+        0b1000000111111111011111011111,
+        0b1110111110000110000000000111,
+        0b1111111111110111011111110011,
+        0b1110111110000000011111011011,
+        0b1000000011110111111111000001,
+        0b1111111011100000000111110101,
+        0b1110000000001111110000000101,
+        0b1011110111111111111111111101,
+        0b1011110111110001111111111101,
+        0b1011110111000111111000000111,
+        0b1000000000011111111111110111,
+        0b1101111111000000011111110111,
+        0b1101111111111111111111110111,
+        0b1101111111111111111111110111,
+        0b1101111111000011100000000000,
+        0b1101111111110000000111111111,
+        0b1100000111111111110111111111,
+        0b1111110111111111110000011111,
+        0b1001110111111111111111011111,
+        0b1101110111110000111111011111,
+        0b1000000111111110001111011111,
+        0b1111011111011111100000011011,
+        0b1111000000011111001111111011,
+        0b1111111110111111011111111011,
+        0b1111111110000000000000000011,
+        0b1111111110111111111111111001,
+        0b1110000000011111111110011101,
+        0b1110111111000000011111011101,
+        0b1110000000011110000000011001,
+        0b1111111111111111111111111111
+    };
+
+    unsigned int Path[32] = {
+        0b1011111111111111111111111111,
+        0b1011100000000000000000011111,
+        0b1000000111111111011111011111,
+        0b1110111110000110000000000111,
+        0b1111111111110111011111110011,
+        0b1110111110000000011111011011,
+        0b1000000011110111111111000001,
+        0b1111111011100000000111110101,
+        0b1110000000001111110000000101,
+        0b1011110111111111111111111101,
+        0b1011110111110001111111111101,
+        0b1011110111000111111000000111,
+        0b1000000000011111111111110111,
+        0b1101111111000000011111110111,
+        0b1101111111111111111111110111,
+        0b1101111111111111111111110111,
+        0b1101111111000011100000000000,
+        0b1101111111110000000111111111,
+        0b1100000111111111110111111111,
+        0b1111110111111111110000011111,
+        0b1001110111111111111111011111,
+        0b1101110111110000111111011111,
+        0b1000000111111110001111011111,
+        0b1111011111011111100000011011,
+        0b1111000000011111001111111011,
+        0b1111111110111111011111111011,
+        0b1111111110000000000000000011,
+        0b1111111110111111111111111001,
+        0b1110000000011111111110011101,
+        0b1110111111000000011111011101,
+        0b1110000000011110000000011001,
+        0b1111111111111111111111111111
+    };
+    unsigned int bcur = 0x80000000;
+    
+    for (int R = 0; R < 32; R++) {
+        moveCursor(0, 3 + R);
+        for (int C = 0; C < 32; C++) {
+            if (map[R] & (bcur >> C)) {
+                SetColor(5, 5);
+                cout << "шш";
+                SetColor(7, 7);
+            }
+            else {
+                if (R == 0 && C == 5) {
+                    SetColor(4, 4);
+                    cout << "HH";
+                }
+                else {
+                    cout << "  ";
+                }
+            }
+        }
+        SetColor(7, 0);
+        cout << endl;
+    }
+    
+
+    SetColor(7, 0);
+    moveCursor(0, 35);
+    int ncl = 0;
+    int ncc = 5;
+    int nER = 16;
+    int nEC = 31;
+    int nRes = 0;
+    unsigned char ch = _getch();
+    do {
+        ch = _getch(); ;
+        switch (ch) {
+        case 0: case 224:
+            ch = _getch();
+            switch (ch) {
+            case (59):
+                for (int i = 0; i < 32; i++) Path[i] = 0;
+                moving(ncl, ncc);
+                break;
+            case (75)://влево
+                if (ncl >= 0 && ncl < 32 && (ncc - 1) >= 0 && (ncc - 1) < 32 && ((map[ncl] & (bcur >> (ncc - 1))) == 0)) {
+                    moveCursor(ncc * 2, ncl + 3);
+                    SetColor(7, 7);
+                    cout << "  ";
+                    ncc--;
+                    moveCursor(ncc * 2, ncl + 3);
+                    SetColor(4, 4);
+                    cout << "HH";
+                    SetColor(7, 0);
+                    moveCursor(0, 36);
+                }
+                else {
+                    moveCursor(0, 35);
+                    cout << "Нельзя!";
+                    PAUSE;
+                    moveCursor(0, 35);
+                    cout << "                  ";
+                }
+                break;
+            case (80)://вниз
+                if ((ncl + 1) >= 0 && (ncl + 1) < 32 && ncc >= 0 && ncc < 32 && ((map[ncl + 1] & (bcur >> ncc)) == 0)) {
+                    moveCursor(ncc * 2, ncl + 3);
+                    SetColor(7, 7);
+                    cout << "  ";
+                    ncl++;
+                    moveCursor(ncc * 2, ncl + 3);
+                    SetColor(4, 4);
+                    cout << "HH";
+                    SetColor(7, 0);
+                    moveCursor(0, 36);
+                }
+                else {
+                    moveCursor(0, 35);
+                    cout << "Нельзя!";
+                    PAUSE;
+                    moveCursor(0, 35);
+                    cout << "                  ";
+                }
+                break;
+            case (77)://вправо
+                if (ncl >= 0 && ncl < 32 && (ncc + 1) >= 0 && (ncc + 1) < 32 && ((map[ncl] & (bcur >> (ncc + 1))) == 0)) {
+                    moveCursor(ncc * 2, ncl + 3);
+                    SetColor(7, 7);
+                    cout << "  ";
+                    ncc++;
+                    moveCursor(ncc * 2, ncl + 3);
+                    SetColor(4, 4);
+                    cout << "HH";
+                    SetColor(7, 0);
+                    moveCursor(0, 36);
+                }
+                else {
+                    moveCursor(0, 35);
+                    cout << "Нельзя!";
+                    PAUSE;
+                    moveCursor(0, 35);
+                    cout << "                  ";
+                }
+                break;
+            case (72)://вверх
+                if ((ncl - 1) >= 0 && (ncl - 1) < 32 && ncc >= 0 && ncc < 32 && ((map[ncl - 1] & (bcur >> ncc)) == 0)) {
+                    moveCursor(ncc * 2, ncl + 3);
+                    SetColor(7, 7);
+                    cout << "  ";
+                    ncl--;
+                    moveCursor(ncc * 2, ncl + 3);
+                    SetColor(4, 4);
+                    cout << "HH";
+                    SetColor(7, 0);
+                    moveCursor(0, 36);
+                }
+                else {
+                    moveCursor(0, 35);
+                    cout << "Нельзя!";
+                    PAUSE;
+                    moveCursor(0, 35);
+                    cout << "                  ";
+                }
+                break;
+            default: continue;
+            }
+        }
+    } while (ch != 27 && !(ncl == nER && ncc == nEC));
+    if (ncl == nER && ncc == nEC) {
+        moveCursor(0, 35);
+        cout << "Ура, победа!";
+    }
+    system("pause");
+    return 0;
+}
+
+
+
+#define LOW(x)  ((x) & ((1ULL << (sizeof(x)*4)) - 1))
+#define HI(x)   (((x) >> (sizeof(x)*4)) & ((1ULL << (sizeof(x)*4)) - 1))
+#define SWAP(x) ((LOW(x) << (sizeof(x)*4)) | HI(x))
+
+int Lab_macros() {
+    system("cls");
+
+    cout << "Выделить из целого числа старшие и младшие биты с помощью макроса" << endl;
+
+    unsigned char a = 0xAB;                // 1 байт
+    unsigned short b = 0xABCD;             // 2 байта
+    unsigned int c = 0x12345678;           // 4 байта
+    unsigned long long d = 0x123456789ABCDEF0; // 8 байт
+
+    cout << "\n--- 1 байт ---\n";
+    printf("Hex: %X\n", a);
+    printf("Low: %X\n", LOW(a));
+    printf("Hi: %X\n", HI(a));
+    printf("Swap: %X\n", SWAP(a));
+
+    cout << "\n--- 2 байта ---\n";
+    printf("Hex: %X\n", b);
+    printf("Low: %X\n", LOW(b));
+    printf("Hi: %X\n", HI(b));
+    printf("Swap: %X\n", SWAP(b));
+
+    cout << "\n--- 4 байта ---\n";
+    printf("Hex: %X\n", c);
+    printf("Low: %X\n", LOW(c));
+    printf("Hi: %X\n", HI(c));
+    printf("Swap: %X\n", SWAP(c));
+
+    cout << "\n--- 8 байт ---\n";
+    printf("Hex: %llX\n", d);
+    printf("Low: %llX\n", LOW(d));
+    printf("Hi: %llX\n", HI(d));
+    printf("Swap: %llX\n", SWAP(d));
+
+    system("pause");
+
+    return 0;
+}
+
+
+
+
+string CezarCipher(string text, int shift) {
+    string result = "";
+    shift = shift % 26;
+    if (shift < 0)
+        shift += 26;
+
+    for (char c : text) {
+        if (isalpha(c)) {
+            char base = islower(c) ? 'a' : 'A';
+            c = (c - base + shift) % 26 + base;
+        }
+        result += c;
+    }
+    return result;
+}
+
+
+int Lab_shifr_Cezar() {
+    system("cls");
+
+    int shift;
+
+    string text = "Hello world";
+
+    cout << "На сколько знаков делать сдвиг: ";
+    cin >> shift;
+
+
+    string encrypted = CezarCipher(text, shift);
+    string decrypted = CezarCipher(encrypted, -shift);
+
+    cout << "\nИзначальный текст: " << text << endl;
+    cout << "\nЗашифрованный текст: " << encrypted << endl;
+    system("pause");
+    return 0;
+}
+
+
+
+string DynamicCipher(string text, int startShift) {
+    string result = "";
+    int shift = startShift % 26;
+    if (shift < 0) shift += 26;
+
+    int dynamicStep = 0;
+
+    for (char c : text) {
+        if (isalpha(c)) {
+            char base = islower(c) ? 'a' : 'A';
+            int currentShift = (shift + dynamicStep) % 26;
+
+            char encrypted = (c - base + currentShift) % 26 + base;
+            result += encrypted;
+
+            dynamicStep++;
+        }
+        else {
+            result += c;
+        }
+    }
+    return result;
+}
+
+string DynamicDecipher(string text, int startShift) {
+    string result = "";
+    int shift = startShift % 26;
+    if (shift < 0) shift += 26;
+
+    int dynamicStep = 0;
+
+    for (char c : text) {
+        if (isalpha(c)) {
+            char base = islower(c) ? 'a' : 'A';
+            int currentShift = (shift + dynamicStep) % 26;
+
+            char decrypted = (c - base - currentShift + 26) % 26 + base;
+            result += decrypted;
+
+            dynamicStep++;
+        }
+        else {
+            result += c;
+        }
+    }
+    return result;
+}
+
+int Lab_shifr_Dynamic() {
+    system("cls");
+    int shift;
+
+    string text = "Hello world";
+
+    cout << "Начальный сдвиг: ";
+    cin >> shift;
+
+    string encrypted = DynamicCipher(text, shift);
+    string decrypted = DynamicDecipher(encrypted, shift);
+
+    cout << "\nИзначальный текст: " << text << endl;
+    cout << "\nЗашифрованный текст: " << encrypted << endl;
+    system("pause");
+    return 0;
+}
+
+
+unsigned char rotl(unsigned char c, int shift) {
+    shift %= 8;
+    if (shift == 0) return c;
+    return (c << shift) | (c >> (8 - shift));
+}
+
+
+unsigned char rotr(unsigned char c, int shift) {
+    shift %= 8;
+    if (shift == 0) return c;
+    return (c >> shift) | (c << (8 - shift));
+}
+
+string BitShiftEncrypt(string text, int shift) {
+    string result = "";
+    shift = shift % 8; 
+
+    for (unsigned char c : text) {
+        result += rotl(c, shift);
+    }
+
+    return result;
+}
+
+
+
+string BitShiftDecrypt(string text, int shift) {
+    string result = "";
+    shift = shift % 8;
+
+    for (unsigned char c : text) {
+        result += rotr(c, shift);
+    }
+
+    return result;
+}
+
+int Lab_shifr_Bit() {
+    system("cls");
+    int shift;
+
+    string text = "Hello world";
+
+    cout << "Начальный сдвиг: ";
+    cin >> shift;
+
+    string encrypted = BitShiftEncrypt(text, shift);
+    string decrypted = BitShiftDecrypt(encrypted, shift);
+
+    cout << "\nИзначальный текст: " << text << endl;
+    cout << "\nЗашифрованный текст: " << encrypted << endl;
+
+    system("pause");
+    return 0;
+}
+
+
+
+double inputDouble()
+{
+    string s;
+    double q;
+
+    while (true) {
+        cin >> s;
+        stringstream ss(s);
+        if (ss >> q && ss.eof()) {
+            return q;
+        }
+        cout << "Ошибка! Введите число: ";
+    }
+}
